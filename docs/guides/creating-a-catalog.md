@@ -108,7 +108,7 @@ Enrich your entries with additional metadata:
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | Human-readable name override (see below) |
+| `displayName` | string | Human-readable name for this catalog listing (see below) |
 | `description` | string | Short description of what this artifact does |
 | `tags` | string[] | Keywords for filtering and discovery |
 | `version` | string | Artifact version. Semantic versioning recommended |
@@ -118,15 +118,13 @@ Enrich your entries with additional metadata:
 | `digest` | string | Digest of the artifact content |
 | `extensions` | object | Named extensions (see [Extensions](#extensions)) |
 
-### When to set `displayName`
+### Choosing listing metadata
 
-`displayName` is optional and its use depends on the artifact type:
+Include `displayName` and `description` to help readers choose artifacts without fetching them. Both fields are optional for every artifact type. You can copy the artifact's own name and description, shorten them for your audience, or choose different wording for the listing.
 
-- **Omit it** for artifacts that embed their own canonical name — such as A2A Agent Cards (which have a `name` field) and MCP Server Cards (which have a `title` field). Clients fall back to the artifact's own name when `displayName` is absent.
-- **Set it** for artifacts that do not carry a human-readable name — such as datasets (`application/parquet`) or skill bundles (`application/agent-skills+zip`).
-- **Set it** when you deliberately want to override the artifact's own name in this catalog context.
+When either field is absent, clients can use artifact metadata they already have. An entry name is especially useful for datasets and archives whose names would otherwise require downloading or processing the artifact.
 
-When `displayName` is present, it always takes precedence over the artifact's own name.
+You can also include `version` so readers can identify the release before fetching it. If the artifact declares its own release version, the entry's version must agree. A version is required when you list multiple releases of the same `identifier`; it can also be included to bind the release version in a signed Trust Manifest's `subject`.
 
 A fully populated entry for an artifact that benefits from `displayName`:
 

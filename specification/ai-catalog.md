@@ -329,42 +329,23 @@ The following members are OPTIONAL:
 <dt><code>displayName</code></dt>
 <dd markdown="span">
 
-A string containing a human-readable name for the artifact.
-This field SHOULD be set only when the referenced artifact does not
-already carry its own canonical human-readable name — for example a
-raw dataset (`application/parquet`), a model blob, a skill bundle
-(`application/agent-skills+zip`), or an Agent Plugin bundle
-(`application/agent-plugins+zip`), none of which directly expose a
-self-describing name without processing the artifact. When the referenced
-artifact does carry such a name — for
-example the `name` field of an A2A Agent Card or the `title` field of
-an MCP Server Card — that artifact is the authoritative source and
-`displayName` SHOULD be omitted to avoid duplicating a value that can
-drift out of sync. When `displayName` *is* present, however, it takes
-precedence: it is the authoritative value for display, and a consumer
-SHOULD render it as given even when it differs from a name carried by
-the referenced artifact. Setting `displayName` is how a publisher
-deliberately overrides the artifact's own name. See
+A string containing a human-readable name for the artifact in this
+catalog. The catalog operator MAY supply this value whether or not the
+artifact carries its own name, and MAY use a different name for the
+listing. See
 [Resolving an Artifact's Display Name](#resolving-an-artifact-s-display-name)
-for the full consumer resolution order.
+for consumer resolution guidance.
 
 </dd>
 <dt><code>description</code></dt>
 <dd markdown="span">
 
-A string containing a short description of the artifact. Like
-`displayName`, `description` is OPTIONAL and follows the same
-authoritative-source rule: when the referenced artifact carries its
-own canonical description — for example the `description` field of an
-A2A Agent Card or an MCP Server Card — that artifact is the
-authoritative source and entry `description` SHOULD be omitted to
-avoid duplicating a value that can drift out of sync. When entry
-`description` *is* present, however, it takes precedence: a consumer
-SHOULD render it as given even when it differs from a description
-carried by the referenced artifact, which is how a publisher provides
-a listing-specific blurb. See
+A string containing a short description of the artifact in this catalog.
+The catalog operator MAY copy or summarize the artifact's own description,
+or supply a description for the catalog's audience. The descriptions need
+not match. See
 [Resolving an Artifact's Description](#resolving-an-artifact-s-description)
-for the full consumer resolution order.
+for consumer resolution guidance.
 
 </dd>
 <dt><code>tags</code></dt>
@@ -381,23 +362,17 @@ A string containing the version of this artifact.
 required. See [Multi-Version Entries](#multi-version-entries) for
 how versions interact with `identifier`.
 
-Like `displayName` and `description`, `version` can restate a value
-the referenced artifact already carries (an A2A Agent Card
-`version`, an MCP Server Card `version`), and when a single entry
-references such an artifact the entry `version` SHOULD be omitted to
-avoid drift — the consumer can read it from the artifact. An entry
-MAY include that version when it needs to be signed directly. Unlike
-`displayName` and `description`, however, `version` is not merely
-cosmetic: it is part of the entry's uniqueness key, so it is
-REQUIRED when a catalog lists multiple versions of the same
-`identifier` (see [Multi-Version Entries](#multi-version-entries)).
-A present `version` is used for catalog-level sorting and selection
-rather than as a free-form display override, so it SHOULD equal the
-version the referenced artifact reports; an entry `version` that
-contradicts the artifact's own version is a publishing error, not a
-deliberate override. See
+An entry MAY include `version` whether or not the artifact also declares
+it, including when the version needs to be bound in a signed Trust
+Manifest's [`subject`](#subject-object). It is REQUIRED when a catalog
+lists multiple versions of the same `identifier` (see
+[Multi-Version Entries](#multi-version-entries)).
+
+A present `version` is used for catalog-level sorting and selection.
+When the artifact declares its own release version, a present entry
+`version` MUST equal that version. A mismatch is a publishing error. See
 [Resolving an Artifact's Version](#resolving-an-artifact-s-version)
-for the full consumer resolution order.
+for consumer resolution guidance.
 
 </dd>
 </dl>
@@ -427,18 +402,24 @@ for the full consumer resolution order.
   one contributor's claims about this artifact and can carry its own signature.
   A contributor's identity is attribution, not proof of authorship.
 
+The name and description resolution orders below apply when presenting
+catalog listings. In other contexts, such as inspecting an artifact,
+consumers MAY use the artifact's own metadata. Consumers determine whether
+the catalog's presentation metadata meets their trust policy; see
+[Publisher and Policy Metadata](#publisher-and-policy-metadata).
+
 ### Resolving an Artifact's Display Name
 
-Because `displayName` is OPTIONAL, a consumer rendering a catalog entry
-cannot assume it is present. To obtain a human-readable name, a consumer
-SHOULD resolve one in the following order:
+Because `displayName` is OPTIONAL, a consumer cannot assume it is present.
+When presenting a catalog listing, a consumer SHOULD resolve a
+human-readable name in the following order:
 
-1. **`displayName` on the entry**, if present. A publisher-supplied
-   `displayName` always wins, even when it differs from a name carried by
-   the referenced artifact.
-2. **The referenced artifact's own canonical name**, if the consumer has
-   already fetched or cached the artifact — for example the `name` field
-   of an A2A Agent Card or the `title` field of an MCP Server Card.
+1. **`displayName` on the entry**, if present, including when it differs
+   from a name carried by the referenced artifact.
+2. **The referenced artifact's own canonical name**, if available in inline
+   `data` or an artifact the consumer has fetched or cached — for example
+   the `name` field of an A2A Agent Card or the `title` field of an MCP
+   Server Card.
 3. **A name derived from the entry's `identifier`** as a last resort.
    For `urn:air`, use the entire `{name}` verbatim. For example,
    `urn:air:acme.com:engineering/code-review:skill` yields
@@ -448,75 +429,68 @@ SHOULD resolve one in the following order:
    For other identifier formats, use the portion after the final `:` or
    `/` delimiter.
 
-A consumer SHOULD NOT dereference an artifact at render time solely to
-obtain a name. A registry, directory, or other service built on top of a
-catalog SHOULD resolve the name once at ingestion — alongside any other
-derived metadata it attaches, such as relevance scores or tags — and
-cache the result, rather than fetching artifacts on the rendering path.
-
 This order also covers a referenced MCP Server Card whose `title` is
 itself absent: step 2 yields no name, so the consumer falls through to
-the `identifier` segment in step 3. A publisher MAY still set
+the `identifier` segment in step 3. The catalog operator MAY set
 `displayName` on such an entry to provide a better name than the bare
 identifier segment.
 
+See [Fetching Artifact Metadata](#fetching-artifact-metadata) for retrieval
+and caching guidance.
+
 ### Resolving an Artifact's Description
 
-Because `description` is OPTIONAL, a consumer that wants to show a
-description cannot assume the entry carries one. It SHOULD resolve one in
-the following order:
+Because `description` is OPTIONAL, a consumer cannot assume it is present.
+When presenting a catalog listing, a consumer SHOULD resolve a description
+in the following order:
 
-1. **`description` on the entry**, if present. A publisher-supplied
-   `description` always wins, even when it differs from a description
-   carried by the referenced artifact.
-2. **The referenced artifact's own canonical description**, if the
-   consumer has already fetched or cached the artifact — for example the
-   `description` field of an A2A Agent Card or an MCP Server Card.
+1. **`description` on the entry**, if present, including when it differs
+   from a description carried by the referenced artifact.
+2. **The referenced artifact's own canonical description**, if available
+   in inline `data` or an artifact the consumer has fetched or cached — for
+   example the `description` field of an A2A Agent Card or an MCP Server
+   Card.
 3. **No description**, if neither is available. Unlike a name, a
    description has no identifier-derived fallback; a consumer SHOULD
    simply render the entry without one.
 
-As with name resolution, a consumer SHOULD NOT dereference an artifact at
-render time solely to obtain a description. A registry, directory, or
-other service built on top of a catalog SHOULD resolve the description
-once at ingestion and cache the result, rather than fetching artifacts on
-the rendering path.
+See [Fetching Artifact Metadata](#fetching-artifact-metadata) for retrieval
+and caching guidance.
 
 ### Resolving an Artifact's Version
 
-Because `version` is OPTIONAL on a single entry — and present only when
-the entry disambiguates others that share its `identifier` (see
-[Multi-Version Entries](#multi-version-entries)) or deliberately restates
-the artifact's version — a consumer cannot assume every entry carries
-one. To obtain a version, a consumer SHOULD resolve one in the following
-order:
+Because `version` is OPTIONAL on a single entry, a consumer cannot assume
+every entry carries one. To obtain a version, a consumer SHOULD resolve one
+in the following order:
 
 1. **`version` on the entry**, if present. Unlike `displayName` and
    `description`, a present `version` is not a free-form display
    override: it is authoritative for catalog-level sorting and version
    selection. Within a multi-version listing it is REQUIRED and, combined
    with `identifier`, uniquely addresses the entry.
-2. **The referenced artifact's own version**, if the consumer has already
-   fetched or cached the artifact — for example the `version` field of an
-   A2A Agent Card, an MCP Server Card, or an MCP Registry `server.json`.
-   A single entry that omits `version` because the artifact already
-   carries it is resolved here.
-3. **No version**, if neither is available — the entry represents an
-   unversioned artifact. A consumer that needs to order such entries
-   SHOULD fall back to `updatedAt`, consistent with
+2. **The referenced artifact's own version**, if available in inline `data`
+   or an artifact the consumer has fetched or cached — for example the
+   `version` field of an A2A Agent Card, an MCP Server Card, or an MCP
+   Registry `server.json`.
+3. **Indeterminate version**, if neither is available. A consumer that
+   needs to order such entries SHOULD fall back to `updatedAt`, consistent with
    [Multi-Version Entries](#multi-version-entries).
 
-When both the entry and the referenced artifact carry a `version` and
-they disagree, the entry `version` is authoritative for catalog-level
-sorting and selection; the mismatch is a publishing error (it breaks
-latest-selection) that a consumer MAY surface but SHOULD NOT resolve by
-silently preferring the artifact's value.
+If a consumer detects a mismatch between the entry and artifact versions,
+it MAY surface the publishing error but SHOULD NOT silently substitute the
+artifact's version for the entry's version in catalog-level sorting and
+selection.
 
-As with name and description resolution, a consumer SHOULD NOT dereference
-an artifact at render time solely to obtain a version. A registry,
-directory, or other service built on top of a catalog SHOULD resolve the
-version once at ingestion and cache the result, rather than fetching
-artifacts on the rendering path.
+### Fetching Artifact Metadata
+
+Consumers MAY fetch referenced artifacts to resolve names, descriptions,
+or versions, including in response to explicit user or application
+requests. These fetches MUST follow [Safe Fetching](#safe-fetching).
+
+A consumer SHOULD avoid automatically fetching artifacts solely to render
+a catalog listing. A registry, directory, or other service that ingests
+artifacts SHOULD resolve and cache this metadata during ingestion for
+reuse when rendering.
 
 A Catalog Entry MAY also contain members this specification does not
 define. See [Unrecognized Members](#unrecognized-members).
@@ -927,9 +901,8 @@ from a specific source commit and published through an OCI registry:
 ## Verification Procedures
 
 This section describes how consumers verify Trust Manifests, catalog
-snapshots, and the evidence referenced by Trust Manifests.
-Verification is OPTIONAL — consumers that do not need trust assurance can
-skip this entirely.
+snapshots, and the evidence referenced by Trust Manifests. Trust
+verification is OPTIONAL.
 
 [The `did:web` Signer Profile](#the-did-web-signer-profile) defines an initial
 interoperable authentication mechanism. Other signer profiles can use the
@@ -940,12 +913,12 @@ identity using an unsupported profile.
 
 ### Safe Fetching
 
-Verification procedures direct consumers to fetch artifact URLs, evidence
-references (`attestation.uri`, `statementUri`, and `registryUri`), and
-identity-resolution endpoints derived from signing metadata. These inputs
-may be attacker-controlled before authentication, so these fetches are a
-server-side request forgery (SSRF) and denial-of-service surface.
-Consumers performing verification MUST:
+Consumers resolving artifact metadata or performing verification may need
+to fetch artifact URLs, evidence references (`attestation.uri`,
+`statementUri`, and `registryUri`), and identity-resolution endpoints derived
+from signing metadata. These inputs may be attacker-controlled before
+authentication, so these fetches are a server-side request forgery (SSRF)
+and denial-of-service surface. Consumers performing these fetches MUST:
 
 - Resolve and reject URLs targeting private, loopback, link-local, or
   cloud metadata addresses (e.g., `127.0.0.0/8`, `::1`,
@@ -1390,11 +1363,14 @@ the retrieved catalog was signed by that identity.
 
 ### Publisher and Policy Metadata
 
-A Trust Manifest signature does not authenticate the entry's `publisher`
-object, which is outside its payload. Consumers MUST distinguish publisher
-authority established by the Publisher Profile from display metadata supplied
-or endorsed by another entity. This specification does not define a
-verification profile for a `publisher-identity` attestation.
+A Trust Manifest signature does not authenticate the containing entry's
+`displayName`, `description`, or `publisher` object, which are outside its
+payload. Consumers MUST distinguish publisher authority established by the
+Publisher Profile from display metadata supplied or endorsed by another
+entity. A catalog signature covers these fields as part of the catalog
+snapshot; accepting it as the operator's endorsement requires
+[Catalog Authorization](#catalog-authorization). This specification does
+not define a verification profile for a `publisher-identity` attestation.
 
 Policy URLs are carried in the [Policy URLs extension](#policy-urls-extension).
 Their authentication is optional through the ordinary extension-digest

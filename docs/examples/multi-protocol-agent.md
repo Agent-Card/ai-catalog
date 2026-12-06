@@ -56,7 +56,7 @@ An agent that supports both MCP and A2A protocols can be represented as a single
 
 **The outer entry** (`urn:air:acme-corp.com:finance:agent`) represents the logical agent. It has `type: "application/ai-catalog+json"`, meaning its content is itself a catalog. Clients that don't need to know about protocols can stop here — they see one agent with a name, description, tags, and trust metadata.
 
-The outer entry sets `displayName` because a catalog document has no intrinsic name of its own — unlike an A2A Agent Card or MCP Server Card which embed their own names. The inner protocol-specific entries omit `displayName` since their native formats carry canonical names.
+The outer entry sets `displayName` to give the logical agent a name in this catalog. The inner protocol-specific entries omit this optional field, so clients can use the cards' own names when available. Either level can supply names and descriptions chosen for its catalog's audience.
 
 **The `data` field** inlines the inner catalog directly (instead of referencing it via `url`). This makes the entry self-contained — clients don't need a second network request to see the protocol-specific entries.
 

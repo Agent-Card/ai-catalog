@@ -41,7 +41,7 @@ A stable, unique string for this artifact. The recommended format is `urn:air:{p
 What kind of artifact this is. Clients use this to decide whether they can use the artifact — without fetching it.
 
 **`displayName`**
-Optional. Notice that the MCP server and A2A agent entries omit `displayName` — those artifact formats carry their own canonical names (`title` and `name` respectively). The skill bundle entry sets `displayName` because ZIP archives don't embed a self-describing name.
+Optional for every artifact type. The skill bundle entry supplies a name that clients can show without downloading the archive. The MCP server and A2A agent entries illustrate omission: clients can use the cards' own names when available, or derive names from the entry identifiers. You can also supply names for these entries to support browsing before the cards are fetched.
 
 **`url`**
 Where to fetch the full artifact document.

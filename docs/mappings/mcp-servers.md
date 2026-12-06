@@ -18,9 +18,9 @@ for the Server Card's schema, fields, and hosting conventions.
 
 In AI Catalog terms, the Server Card is the **artifact content** — the
 native metadata that a Catalog Entry references via its `url`, declared
-with the known type `application/mcp-server-card+json`. The AI Catalog
-does not duplicate or redefine Server Card fields; it provides the
-discovery and trust layer that the Server Card does not address.
+with the known type `application/mcp-server-card+json`. AI Catalog
+references that native document and adds cross-artifact discovery,
+listing metadata, and trust information.
 
 AI Catalog and MCP Server Cards address different layers of discovery:
 
@@ -40,9 +40,9 @@ AI Catalog (cross-artifact)
 |:---|:---|
 | Server Card document (whole file) | Artifact content via entry `url` (type `application/mcp-server-card+json`) or `data` |
 | Server `name` (reverse-DNS identifier) | Entry `identifier` (mapped to the `urn:air:{publisher}:{name}[:{kind}]` URN form — e.g. `urn:air:acme-corp.com:finance-server:mcp`) |
-| `title` | Stays in the Server Card (which carries its own `title`); entry `displayName` is omitted unless the artifact lacks a name |
-| `description` | Stays in the Server Card (which carries its own `description`); entry `description` is omitted to avoid duplicating a value that can drift |
-| `version` | Stays in the Server Card (which carries its own `version`); entry `version` is omitted to avoid duplicating a value that can drift (a remote MCP server serves one Server Card, so a catalog never lists multiple versions of it) |
+| `title` | May be copied to entry `displayName`; the catalog operator can also choose a different name for the listing |
+| `description` | May be copied or adapted for entry `description` to suit the catalog's audience |
+| `version` | May be copied to entry `version` so clients can identify the release without fetching the Server Card; when present, it must match the Server Card's version |
 | transport / capabilities / tools / resources / auth | Inside the Server Card — not surfaced in the catalog |
 | `repository` | Stays in the Server Card (which carries its own `repository`); omitted from the entry to avoid duplicating a value that can drift — catalog-level source/provenance links surface through the Trust Manifest when needed |
 | *(not in the Server Card)* | Entry `publisher` |
