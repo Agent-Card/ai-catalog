@@ -79,7 +79,7 @@ The Finance team owns and hosts `finance.json`. It can be updated independently 
 
 ## How it works
 
-**Direct entries** (like `urn:air:acme-corp.com:assistant:a2a`) appear directly in the root catalog. Clients see them without any additional fetching. The `displayName` is omitted for A2A entries since the agent card itself carries a canonical name.
+**Direct entries** (like `urn:air:acme-corp.com:assistant:a2a`) appear directly in the root catalog. Clients see them without any additional fetching. The A2A entry omits the optional `displayName`; clients can use the agent card's name when available, or derive a name from the entry's identifier.
 
 **Nested catalog entries** (like `urn:air:acme-corp.com:finance:catalog`) have `type: "application/ai-catalog+json"` and set `displayName` since catalogs don't embed their own name. Clients follow the `url` to fetch the sub-catalog and process it as another AI Catalog.
 

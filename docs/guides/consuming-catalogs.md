@@ -74,15 +74,29 @@ def find_a2a_agents(catalog):
 
 Ignore entries with unknown `type` values — new types will be added over time.
 
-## Resolving a display name
+## Resolving entry metadata
 
-`displayName` is optional on entries. To get a human-readable name, resolve in this order:
+The catalog operator chooses the listing's name and description, which can differ from the artifact's own metadata. An artifact inspection view can use the artifact's metadata instead. Choose presentation metadata according to the context and your trust in the catalog operator. A verified artifact Trust Manifest does not authenticate names or descriptions on the containing catalog entry.
 
-1. `displayName` on the entry, if present — always takes precedence
-2. The artifact's own canonical name, if you've already fetched it (e.g., `name` on an A2A Agent Card, `title` on an MCP Server Card)
-3. For `urn:air`, use the entire `{name}` verbatim (e.g., `urn:air:acme.com:engineering/code-review:skill` → `engineering/code-review` and `urn:air:acme.com:engineering.code-review:skill` → `engineering.code-review`). For other identifier formats, use the portion after the final `:` or `/` delimiter.
+`displayName` is optional on entries. When presenting a catalog listing, resolve a human-readable name in this order:
 
-Avoid fetching an artifact at render time solely to obtain a name — resolve and cache the name at ingestion instead.
+1. `displayName` on the entry, if present
+2. The artifact's own canonical name, if available in inline `data` or an artifact you've fetched or cached (e.g., `name` on an A2A Agent Card, `title` on an MCP Server Card)
+3. For `urn:air`, use the entire `{name}` verbatim (e.g., `urn:air:acme.com:engineering/code-review:skill` → `engineering/code-review` and `urn:air:acme.com:engineering.code-review:skill` → `engineering.code-review`). For other identifier formats, use the complete identifier.
+
+For a catalog description, use the entry's `description` if present, then the artifact's own description if available. If neither is available, show the entry without a description.
+
+For a version, use the entry's `version` if present, then the artifact's own release version if available. Otherwise, the version is indeterminate. If both sources declare a release version, they must agree. On a mismatch, you can surface the publishing error, but should not silently substitute the artifact's version for the entry's version in catalog-level sorting and selection.
+
+### Looking up missing metadata
+
+You can fetch artifacts to resolve missing names, descriptions, or versions, including for an explicit user or application request. Avoid automatically fetching artifacts just to render a catalog listing. If your service ingests artifacts, resolve and cache metadata during ingestion for reuse when rendering.
+
+Metadata retrieval must follow [Safe Fetching](https://agent-card.github.io/ai-catalog/spec/#safe-fetching), including:
+
+- Use HTTPS and reject private, loopback, link-local, and cloud metadata destinations, rechecking resolved addresses after redirects.
+- Enforce response size limits and request timeouts.
+- Treat fetched documents as untrusted input.
 
 ## Resolving artifacts
 
