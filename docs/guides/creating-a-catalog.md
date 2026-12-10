@@ -87,7 +87,6 @@ Every entry must have these three things:
 | Artifact | `type` value |
 |---|---|
 | AI Catalog (nested) | `application/ai-catalog+json` |
-| Agent Card (generic) | `application/agent-card+json` |
 | A2A Agent Card | `application/a2a-agent-card+json` |
 | MCP Server Card | `application/mcp-server-card+json` |
 | Agent Skill metadata (JSON) | `application/agent-skills+json` |
