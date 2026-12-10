@@ -1219,7 +1219,7 @@ A stable, unique string for this artifact. The recommended format is <code>urn:a
 <p><strong><code>type</code></strong>
 What kind of artifact this is. Clients use this to decide whether they can use the artifact — without fetching it.</p>
 <p><strong><code>displayName</code></strong>
-Optional. Notice that the MCP server and A2A agent entries omit <code>displayName</code> — those artifact formats carry their own canonical names (<code>title</code> and <code>name</code> respectively). The skill bundle entry sets <code>displayName</code> because ZIP archives don't embed a self-describing name.</p>
+Optional for every artifact type. The skill bundle entry supplies a name that clients can show without downloading the archive. The MCP server and A2A agent entries illustrate omission: clients can use the cards' own names when available, or derive names from the entry identifiers. You can also supply names for these entries to support browsing before the cards are fetched.</p>
 <p><strong><code>url</code></strong>
 Where to fetch the full artifact document.</p>
 <h2 id="upgrading-to-level-2">Upgrading to Level 2<a class="headerlink" href="#upgrading-to-level-2" title="Permanent link">&para;</a></h2>

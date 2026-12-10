@@ -1299,13 +1299,13 @@ documents, and supplies any verifiable host or publisher identifiers.</p>
 </tr>
 <tr>
 <td style="text-align: left;">Plugin <code>displayName</code> and <code>description</code></td>
-<td style="text-align: left;">Entry <code>displayName</code> and <code>description</code>, conditionally</td>
-<td style="text-align: left;">Omit them when the referenced artifact directly exposes the canonical values. Include them when clients would otherwise need to process an archive, when the artifact lacks them, or when they are intentional catalog-level values.</td>
+<td style="text-align: left;">Optional entry <code>displayName</code> and <code>description</code></td>
+<td style="text-align: left;">The catalog operator may copy or adapt these values for its audience. Including them lets clients browse the listing without fetching or extracting the artifact.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Plugin <code>version</code></td>
-<td style="text-align: left;">Entry <code>version</code>, conditionally</td>
-<td style="text-align: left;">Omit it when a single referenced artifact directly exposes the canonical version. Include it when clients would otherwise need to process an archive or when catalog-level version selection requires it; when present, it must match the artifact.</td>
+<td style="text-align: left;">Optional entry <code>version</code></td>
+<td style="text-align: left;">Include it to identify the release without fetching or extracting the artifact, or to bind the version in a signed Trust Manifest. It is required for multi-version listings and must match the artifact's own release version when declared.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Plugin <code>category</code>, <code>tags</code>, and <code>keywords</code></td>

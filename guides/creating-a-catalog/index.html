@@ -559,10 +559,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#when-to-set-displayname" class="md-nav__link">
+  <a href="#choosing-listing-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When to set displayName
+        Choosing listing metadata
       
     </span>
   </a>
@@ -1355,10 +1355,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#when-to-set-displayname" class="md-nav__link">
+  <a href="#choosing-listing-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When to set displayName
+        Choosing listing metadata
       
     </span>
   </a>
@@ -1646,7 +1646,7 @@ canonical form.</p>
 <tr>
 <td><code>displayName</code></td>
 <td>string</td>
-<td>Human-readable name override (see below)</td>
+<td>Human-readable name for this catalog listing (see below)</td>
 </tr>
 <tr>
 <td><code>description</code></td>
@@ -1690,14 +1690,10 @@ canonical form.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="when-to-set-displayname">When to set <code>displayName</code><a class="headerlink" href="#when-to-set-displayname" title="Permanent link">&para;</a></h3>
-<p><code>displayName</code> is optional and its use depends on the artifact type:</p>
-<ul>
-<li><strong>Omit it</strong> for artifacts that embed their own canonical name — such as A2A Agent Cards (which have a <code>name</code> field) and MCP Server Cards (which have a <code>title</code> field). Clients fall back to the artifact's own name when <code>displayName</code> is absent.</li>
-<li><strong>Set it</strong> for artifacts that do not carry a human-readable name — such as datasets (<code>application/parquet</code>) or skill bundles (<code>application/agent-skills+zip</code>).</li>
-<li><strong>Set it</strong> when you deliberately want to override the artifact's own name in this catalog context.</li>
-</ul>
-<p>When <code>displayName</code> is present, it always takes precedence over the artifact's own name.</p>
+<h3 id="choosing-listing-metadata">Choosing listing metadata<a class="headerlink" href="#choosing-listing-metadata" title="Permanent link">&para;</a></h3>
+<p>Include <code>displayName</code> and <code>description</code> to help readers choose artifacts without fetching them. Both fields are optional for every artifact type. You can copy the artifact's own name and description, shorten them for your audience, or choose different wording for the listing.</p>
+<p>When either field is absent, clients can use artifact metadata they already have. An entry name is especially useful for datasets and archives whose names would otherwise require downloading or processing the artifact.</p>
+<p>You can also include <code>version</code> so readers can identify the release before fetching it. If the artifact declares its own release version, the entry's version must agree. A version is required when you list multiple releases of the same <code>identifier</code>; it can also be included to bind the release version in a signed Trust Manifest's <code>subject</code>.</p>
 <p>A fully populated entry for an artifact that benefits from <code>displayName</code>:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;identifier&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;urn:air:acme-corp.com:market-2026q1:dataset&quot;</span><span class="p">,</span>

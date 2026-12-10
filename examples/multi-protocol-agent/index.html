@@ -1259,7 +1259,7 @@
 </span></code></pre></div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <p><strong>The outer entry</strong> (<code>urn:air:acme-corp.com:finance:agent</code>) represents the logical agent. It has <code>type: "application/ai-catalog+json"</code>, meaning its content is itself a catalog. Clients that don't need to know about protocols can stop here — they see one agent with a name, description, tags, and trust metadata.</p>
-<p>The outer entry sets <code>displayName</code> because a catalog document has no intrinsic name of its own — unlike an A2A Agent Card or MCP Server Card which embed their own names. The inner protocol-specific entries omit <code>displayName</code> since their native formats carry canonical names.</p>
+<p>The outer entry sets <code>displayName</code> to give the logical agent a name in this catalog. The inner protocol-specific entries omit this optional field, so clients can use the cards' own names when available. Either level can supply names and descriptions chosen for its catalog's audience.</p>
 <p><strong>The <code>data</code> field</strong> inlines the inner catalog directly (instead of referencing it via <code>url</code>). This makes the entry self-contained — clients don't need a second network request to see the protocol-specific entries.</p>
 <p><strong>The inner entries</strong> provide protocol-specific access points. A client that speaks MCP fetches the MCP Server Card; one that speaks A2A fetches the A2A Agent Card. The outer entry's trust metadata applies to both.</p>
 <h2 id="when-to-use-this-pattern">When to use this pattern<a class="headerlink" href="#when-to-use-this-pattern" title="Permanent link">&para;</a></h2>

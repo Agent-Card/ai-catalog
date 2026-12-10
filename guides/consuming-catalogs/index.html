@@ -581,13 +581,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resolving-a-display-name" class="md-nav__link">
+  <a href="#resolving-entry-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resolving a display name
+        Resolving entry metadata
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resolving entry metadata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#looking-up-missing-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Looking up missing metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1243,13 +1260,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resolving-a-display-name" class="md-nav__link">
+  <a href="#resolving-entry-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resolving a display name
+        Resolving entry metadata
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resolving entry metadata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#looking-up-missing-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Looking up missing metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1403,14 +1437,24 @@
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="p">]</span>
 </span></code></pre></div>
 <p>Ignore entries with unknown <code>type</code> values — new types will be added over time.</p>
-<h2 id="resolving-a-display-name">Resolving a display name<a class="headerlink" href="#resolving-a-display-name" title="Permanent link">&para;</a></h2>
-<p><code>displayName</code> is optional on entries. To get a human-readable name, resolve in this order:</p>
+<h2 id="resolving-entry-metadata">Resolving entry metadata<a class="headerlink" href="#resolving-entry-metadata" title="Permanent link">&para;</a></h2>
+<p>The catalog operator chooses the listing's name and description, which can differ from the artifact's own metadata. An artifact inspection view can use the artifact's metadata instead. Choose presentation metadata according to the context and your trust in the catalog operator. A verified artifact Trust Manifest does not authenticate names or descriptions on the containing catalog entry.</p>
+<p><code>displayName</code> is optional on entries. When presenting a catalog listing, resolve a human-readable name in this order:</p>
 <ol>
-<li><code>displayName</code> on the entry, if present — always takes precedence</li>
-<li>The artifact's own canonical name, if you've already fetched it (e.g., <code>name</code> on an A2A Agent Card, <code>title</code> on an MCP Server Card)</li>
-<li>For <code>urn:air</code>, use the entire <code>{name}</code> verbatim (e.g., <code>urn:air:acme.com:engineering/code-review:skill</code> → <code>engineering/code-review</code> and <code>urn:air:acme.com:engineering.code-review:skill</code> → <code>engineering.code-review</code>). For other identifier formats, use the portion after the final <code>:</code> or <code>/</code> delimiter.</li>
+<li><code>displayName</code> on the entry, if present</li>
+<li>The artifact's own canonical name, if available in inline <code>data</code> or an artifact you've fetched or cached (e.g., <code>name</code> on an A2A Agent Card, <code>title</code> on an MCP Server Card)</li>
+<li>For <code>urn:air</code>, use the entire <code>{name}</code> verbatim (e.g., <code>urn:air:acme.com:engineering/code-review:skill</code> → <code>engineering/code-review</code> and <code>urn:air:acme.com:engineering.code-review:skill</code> → <code>engineering.code-review</code>). For other identifier formats, use the complete identifier.</li>
 </ol>
-<p>Avoid fetching an artifact at render time solely to obtain a name — resolve and cache the name at ingestion instead.</p>
+<p>For a catalog description, use the entry's <code>description</code> if present, then the artifact's own description if available. If neither is available, show the entry without a description.</p>
+<p>For a version, use the entry's <code>version</code> if present, then the artifact's own release version if available. Otherwise, the version is indeterminate. If both sources declare a release version, they must agree. On a mismatch, you can surface the publishing error, but should not silently substitute the artifact's version for the entry's version in catalog-level sorting and selection.</p>
+<h3 id="looking-up-missing-metadata">Looking up missing metadata<a class="headerlink" href="#looking-up-missing-metadata" title="Permanent link">&para;</a></h3>
+<p>You can fetch artifacts to resolve missing names, descriptions, or versions, including for an explicit user or application request. Avoid automatically fetching artifacts just to render a catalog listing. If your service ingests artifacts, resolve and cache metadata during ingestion for reuse when rendering.</p>
+<p>Metadata retrieval must follow <a href="https://agent-card.github.io/ai-catalog/spec/#safe-fetching">Safe Fetching</a>, including:</p>
+<ul>
+<li>Use HTTPS and reject private, loopback, link-local, and cloud metadata destinations, rechecking resolved addresses after redirects.</li>
+<li>Enforce response size limits and request timeouts.</li>
+<li>Treat fetched documents as untrusted input.</li>
+</ul>
 <h2 id="resolving-artifacts">Resolving artifacts<a class="headerlink" href="#resolving-artifacts" title="Permanent link">&para;</a></h2>
 <p>Each entry provides its artifact via either <code>url</code> or <code>data</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">resolve_artifact</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>

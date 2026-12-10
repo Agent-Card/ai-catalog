@@ -1299,7 +1299,7 @@
 </span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="p">}</span>
 </span></code></pre></div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><strong>Direct entries</strong> (like <code>urn:air:acme-corp.com:assistant:a2a</code>) appear directly in the root catalog. Clients see them without any additional fetching. The <code>displayName</code> is omitted for A2A entries since the agent card itself carries a canonical name.</p>
+<p><strong>Direct entries</strong> (like <code>urn:air:acme-corp.com:assistant:a2a</code>) appear directly in the root catalog. Clients see them without any additional fetching. The A2A entry omits the optional <code>displayName</code>; clients can use the agent card's name when available, or derive a name from the entry's identifier.</p>
 <p><strong>Nested catalog entries</strong> (like <code>urn:air:acme-corp.com:finance:catalog</code>) have <code>type: "application/ai-catalog+json"</code> and set <code>displayName</code> since catalogs don't embed their own name. Clients follow the <code>url</code> to fetch the sub-catalog and process it as another AI Catalog.</p>
 <p><strong>Dataset entries</strong> set <code>displayName</code> since Parquet files don't carry a human-readable name.</p>
 <p><strong>Independent ownership</strong>: each sub-catalog has its own <code>host</code> object. The Finance team updates their catalog without touching the root.</p>

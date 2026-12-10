@@ -1267,9 +1267,9 @@ in the examples below. See
 for the Server Card's schema, fields, and hosting conventions.</p>
 <p>In AI Catalog terms, the Server Card is the <strong>artifact content</strong> — the
 native metadata that a Catalog Entry references via its <code>url</code>, declared
-with the known type <code>application/mcp-server-card+json</code>. The AI Catalog
-does not duplicate or redefine Server Card fields; it provides the
-discovery and trust layer that the Server Card does not address.</p>
+with the known type <code>application/mcp-server-card+json</code>. AI Catalog
+references that native document and adds cross-artifact discovery,
+listing metadata, and trust information.</p>
 <p>AI Catalog and MCP Server Cards address different layers of discovery:</p>
 <dl>
 <dt>MCP Server Card (per-server)</dt>
@@ -1300,15 +1300,15 @@ discovery and trust layer that the Server Card does not address.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>title</code></td>
-<td style="text-align: left;">Stays in the Server Card (which carries its own <code>title</code>); entry <code>displayName</code> is omitted unless the artifact lacks a name</td>
+<td style="text-align: left;">May be copied to entry <code>displayName</code>; the catalog operator can also choose a different name for the listing</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>description</code></td>
-<td style="text-align: left;">Stays in the Server Card (which carries its own <code>description</code>); entry <code>description</code> is omitted to avoid duplicating a value that can drift</td>
+<td style="text-align: left;">May be copied or adapted for entry <code>description</code> to suit the catalog's audience</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>version</code></td>
-<td style="text-align: left;">Stays in the Server Card (which carries its own <code>version</code>); entry <code>version</code> is omitted to avoid duplicating a value that can drift (a remote MCP server serves one Server Card, so a catalog never lists multiple versions of it)</td>
+<td style="text-align: left;">May be copied to entry <code>version</code> so clients can identify the release without fetching the Server Card; when present, it must match the Server Card's version</td>
 </tr>
 <tr>
 <td style="text-align: left;">transport / capabilities / tools / resources / auth</td>
