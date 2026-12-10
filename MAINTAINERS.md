@@ -40,6 +40,16 @@ Maintainers:
 | Cisco | Luca Muscariello | [@muscariello](https://github.com/muscariello) |
 | AWS | Jeffrey Damick | [@jdamick](https://github.com/jdamick) |
 
+## TypeScript SDK
+
+Repository: [Agent-Card/ai-catalog-typescript](https://github.com/Agent-Card/ai-catalog-typescript)
+
+Maintainers:
+
+| Company | Representative | Contact |
+| :--- | :--- | :--- |
+| Vercel | Jonathan Hefner | [@jonathanhefner](https://github.com/jonathanhefner) |
+
 ## CLI
 
 Repository: [Agent-Card/ai-catalog-cli](https://github.com/Agent-Card/ai-catalog-cli)

@@ -12,6 +12,7 @@ These implementations are maintained by the Agent Card Working Group or its memb
 
 - [ai-catalog-go-sdk](https://github.com/agntcy/ai-catalog-go-sdk/) (Go)
 - [ai-catalog-rust](https://github.com/agntcy/ai-catalog-rust) (Rust)
+- [ai-catalog-typescript](https://github.com/Agent-Card/ai-catalog-typescript) (TypeScript SDK)
 
 ## Community Projects
 
@@ -20,7 +21,6 @@ Community-built tools, libraries, and integrations. Listed here to help discover
 - [spec-works/ai-catalog](https://github.com/spec-works/ai-catalog) (C#, Python)
 - [tomevault-io/ai-catalog-reference](https://github.com/tomevault-io/ai-catalog-reference) (Python, Trust Manifest signer/verifier)
 - [AI Catalog](https://ai-catalog.outshift.io/) (testbed service)
-- [ai-catalog-sdk](https://github.com/vercel-labs/ai-catalog-sdk) (TypeScript SDK)
 - [Apicurio Registry](https://github.com/Apicurio/apicurio-registry) (Java/Quarkus API and schema registry with experimental AI Catalog publishing for registered agent and tool metadata)
 
 !!! tip "Add your project"
