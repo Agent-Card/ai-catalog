@@ -291,7 +291,6 @@ referenced artifact. This field is an open text format, so any string value is a
 **Core Protocol Types (Governed by the AI Catalog WG):**
 
 - `application/ai-catalog+json` — a nested AI Catalog
-- `application/agent-card+json` — reserved for a generic Agent Card format
 
 **Integrated Ecosystem & Third-Party Types (Governed externally):**
 
