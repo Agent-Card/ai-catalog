@@ -426,14 +426,12 @@ human-readable name in the following order:
    `engineering/code-review`, and
    `urn:air:acme.com:engineering.code-review:skill` yields
    `engineering.code-review`.
-   For other identifier formats, use the portion after the final `:` or
-   `/` delimiter.
+   For other identifier formats, use the complete identifier.
 
 This order also covers a referenced MCP Server Card whose `title` is
 itself absent: step 2 yields no name, so the consumer falls through to
-the `identifier` segment in step 3. The catalog operator MAY set
-`displayName` on such an entry to provide a better name than the bare
-identifier segment.
+step 3. The catalog operator MAY set `displayName` on such an entry to
+provide a more readable name.
 
 See [Fetching Artifact Metadata](#fetching-artifact-metadata) for retrieval
 and caching guidance.

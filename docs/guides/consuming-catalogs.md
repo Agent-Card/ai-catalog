@@ -82,7 +82,7 @@ The catalog operator chooses the listing's name and description, which can diffe
 
 1. `displayName` on the entry, if present
 2. The artifact's own canonical name, if available in inline `data` or an artifact you've fetched or cached (e.g., `name` on an A2A Agent Card, `title` on an MCP Server Card)
-3. For `urn:air`, use the entire `{name}` verbatim (e.g., `urn:air:acme.com:engineering/code-review:skill` → `engineering/code-review` and `urn:air:acme.com:engineering.code-review:skill` → `engineering.code-review`). For other identifier formats, use the portion after the final `:` or `/` delimiter.
+3. For `urn:air`, use the entire `{name}` verbatim (e.g., `urn:air:acme.com:engineering/code-review:skill` → `engineering/code-review` and `urn:air:acme.com:engineering.code-review:skill` → `engineering.code-review`). For other identifier formats, use the complete identifier.
 
 For a catalog description, use the entry's `description` if present, then the artifact's own description if available. If neither is available, show the entry without a description.
 
